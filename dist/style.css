@@ -178,7 +178,7 @@ body {
 /* Gallery Grid */
 .prompt-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 1.5rem;
 }
 
@@ -315,6 +315,15 @@ body {
     
     .main-content {
         padding: 1.5rem;
+    }
+
+    .prompt-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+    
+    .card-title {
+        font-size: 0.95rem;
     }
 }
 

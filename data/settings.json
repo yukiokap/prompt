@@ -90,6 +90,10 @@
                     "name": "股間の状態・毛・処女"
                 },
                 {
+                    "id": "groin_anal",
+                    "name": "アナル"
+                },
+                {
                     "id": "face_features",
                     "name": "メイク・顔の特徴・傷"
                 }
@@ -121,11 +125,30 @@
                 },
                 {
                     "id": "others_acc",
-                    "name": "アクセサリー・服装など"
+                    "name": "アクセサリー・その他衣類"
                 },
                 {
                     "id": "others_toys",
                     "name": "玩具・道具・拘束"
+                }
+            ]
+        },
+        {
+            "id": "cat-1777354398706",
+            "name": "衣装・コスプレ",
+            "icon": "package",
+            "subCategories": [
+                {
+                    "id": "sub-1777354404158",
+                    "name": "全身コーディネート"
+                },
+                {
+                    "id": "sub-outfit-underwear",
+                    "name": "下着・インナー周り"
+                },
+                {
+                    "id": "sub-outfit-legwear",
+                    "name": "靴下・レッグウェア"
                 }
             ]
         }

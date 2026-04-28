@@ -207,8 +207,8 @@ function createPromptCard(p) {
     card.innerHTML = `
         <img src="${p.image}" alt="${p.title}" class="card-image" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
         <div class="card-body">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                <h3 class="card-title" style="margin-bottom: 0;">${p.title}</h3>
+            <h3 class="card-title" style="word-break: keep-all; line-break: strict; line-height: 1.4;">${p.title}</h3>
+            <div class="card-tags">
                 <span class="tag" style="background: rgba(99, 102, 241, 0.2); color: var(--accent); white-space: nowrap;">${catName}</span>
             </div>
             <div class="prompt-text">${p.prompt}</div>
