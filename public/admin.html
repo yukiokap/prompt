@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Dashboard | Prompt Market CMS</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Cropper.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 1rem;
+            padding: 0 2rem;
+            margin-top: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .editor-section, .settings-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            border-radius: 0.75rem;
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* Cropper Modal */
+        #cropperModal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 3000;
+            padding: 2rem;
+        }
+
+        .cropper-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-sidebar);
+            padding: 2rem;
+            border-radius: 1.5rem;
+        }
+
+        .crop-img-wrapper {
+            max-height: 60vh;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .prompt-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .list-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .list-thumb {
+            width: 50px;
+            height: 38px;
+            object-fit: cover;
+            border-radius: 0.4rem;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+
+        .cat-manager-item {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            align-items: center;
+        }
+
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .reorder-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-right: 0.5rem;
+        }
+
+        .reorder-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: none;
+            padding: 2px 4px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            line-height: 1;
+        }
+
+        .reorder-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .icon-select {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.3rem;
+            border-radius: 0.4rem;
+            font-size: 0.8rem;
+            width: auto;
+        }
+    </style>
+</head>
+<body style="overflow-y: auto;">
+
+    <div class="sidebar-header" style="border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo">ADVANCED CMS <span style="font-size: 0.8rem; opacity: 0.5;" id="adminSiteTitle">PROMPT MARKET</span></div>
+        <div style="display: flex; gap: 1rem;">
+            <a href="index.html" class="nav-item" style="margin: 0; padding: 0.5rem 1.5rem;">
+                <i data-lucide="external-link"></i> サイトを確認
+            </a>
+        </div>
+    </div>
+
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="showTab('prompts')">プロンプト管理</button>
+        <button class="tab-btn" onclick="showTab('settings')">サイト設定</button>
+    </div>
+
+    <!-- Tab: Prompts -->
+    <div id="promptsTab" class="tab-content active">
+        <div class="admin-layout">
+            <!-- Left: Editor -->
+            <div class="editor-section">
+                <h2 style="margin-bottom: 1.5rem;">プロンプト新規追加</h2>
+                <form id="promptForm">
+                    <div class="form-group">
+                        <label>タイトル</label>
+                        <input type="text" id="title" placeholder="タイトルを入力..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>カテゴリ</label>
+                        <select id="categorySelect" required>
+                            <!-- Dynamic Categories -->
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>画像</label>
+                        <input type="file" id="imageInput" accept="image/*">
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">※アップロード後、切り抜き画面が開きます</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>プロンプト内容</label>
+                        <textarea id="promptContent" rows="5" placeholder="masterpiece, best quality..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;">
+                        <i data-lucide="save"></i> 保存して追加
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Preview & Filter -->
+            <div class="preview-section">
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h2 style="font-size: 1.2rem;">登録済みリスト</h2>
+                        <select id="filterCategory" style="width: auto; padding: 0.4rem 1rem; font-size: 0.8rem;">
+                            <option value="all">すべてのカテゴリ</option>
+                            <!-- Dynamic Categories -->
+                        </select>
+                    </div>
+                    <div id="promptList" style="max-height: 400px; overflow-y: auto; padding-right: 0.5rem;"></div>
+                </div>
+
+                <div class="preview-label">
+                    <i data-lucide="eye"></i> ライブプレビュー
+                </div>
+                <div id="previewCard"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Settings -->
+    <div id="settingsTab" class="tab-content">
+        <div class="admin-layout" style="display: block; max-width: 800px;">
+            <div class="settings-section">
+                <h2 style="margin-bottom: 2rem;">サイト基本設定</h2>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label>サイトタイトル / ロゴテキスト</label>
+                        <input type="text" id="siteTitleInput" required>
+                    </div>
+
+                    <h3 style="margin: 2rem 0 1rem; font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">カテゴリ管理</h3>
+                    <div id="categoryManager">
+                        <!-- Dynamic Categories Manager -->
+                    </div>
+                    <button type="button" class="btn-primary" onclick="addNewParentCategory()" style="background: rgba(255,255,255,0.05); color: #fff; margin-top: 1rem; width: auto; font-size: 0.8rem;">
+                        <i data-lucide="plus"></i> 大カテゴリを追加
+                    </button>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 3rem; width: 100%;">
+                        <i data-lucide="check-circle"></i> 設定を保存する
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cropper Modal -->
+    <div id="cropperModal">
+        <div class="cropper-container">
+            <h2 style="margin-bottom: 1.5rem;">画像を切り抜く (1:1)</h2>
+            <div class="crop-img-wrapper">
+                <img id="cropImageTarget" src="">
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn-primary" style="background: var(--bg-card); color: #fff;" onclick="closeCropper()">キャンセル</button>
+                <button class="btn-primary" onclick="confirmCrop()">切り抜きを確定</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">完了しました</div>
+
+    <script src="admin.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
