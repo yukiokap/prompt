@@ -3,143 +3,129 @@
     "siteLogo": "PROMPT MARKET",
     "categories": [
         {
-            "id": "positions",
-            "name": "性交体位",
-            "icon": "user",
-            "subCategories": [
-                {
-                    "id": "pos-back",
-                    "name": "後背位・側位系"
-                },
-                {
-                    "id": "pos-normal",
-                    "name": "正上位・屈曲位系"
-                },
-                {
-                    "id": "pos-ride",
-                    "name": "騎乗位・座位系"
-                },
-                {
-                    "id": "sub-1776743907431",
-                    "name": "立位系"
-                },
-                {
-                    "id": "sub-1776869590753",
-                    "name": "複数系"
-                }
-            ]
-        },
-        {
-            "id": "cat-1776748650728",
-            "name": "部位",
-            "icon": "package",
-            "subCategories": [
-                {
-                    "id": "sub-1776748661919",
-                    "name": "乳系"
-                },
-                {
-                    "id": "sub-1777299130583",
-                    "name": "股系"
-                }
-            ]
-        },
-        {
-            "id": "male-stim",
-            "name": "男性向け刺激",
+            "id": "sex_acts",
+            "name": "性行為・愛情表現",
             "icon": "zap",
             "subCategories": [
                 {
-                    "id": "stim-oral",
-                    "name": "フェラ・オーラル"
+                    "id": "action_normal",
+                    "name": "正上位・屈曲位系"
                 },
                 {
-                    "id": "stim-hand",
+                    "id": "action_back",
+                    "name": "後背位・側位系"
+                },
+                {
+                    "id": "action_ride",
+                    "name": "騎乗位・座位系"
+                },
+                {
+                    "id": "action_stand",
+                    "name": "立位・机・壁際"
+                },
+                {
+                    "id": "face_oral",
+                    "name": "フェラチオ・イラマ"
+                },
+                {
+                    "id": "groin_cunnilingus",
+                    "name": "クンニ・手マン"
+                },
+                {
+                    "id": "pose_handjob",
                     "name": "手コキ・足コキ"
                 },
                 {
-                    "id": "sub-1776952855825",
-                    "name": "パイズリ"
+                    "id": "breast_action",
+                    "name": "パイズリ・胸責め"
+                },
+                {
+                    "id": "action_group",
+                    "name": "複数プレイ・輪姦"
+                },
+                {
+                    "id": "others_misc",
+                    "name": "自慰・キス・その他"
                 }
             ]
         },
         {
-            "id": "cat-expressions",
+            "id": "poses_gestures",
+            "name": "ポーズ・仕草",
+            "icon": "user",
+            "subCategories": [
+                {
+                    "id": "pose_legs",
+                    "name": "脚・足の仕草"
+                },
+                {
+                    "id": "pose_arms",
+                    "name": "手・腕の仕草"
+                },
+                {
+                    "id": "groin_spread",
+                    "name": "くぱぁ・見せつけ"
+                }
+            ]
+        },
+        {
+            "id": "body_features",
+            "name": "部位・身体特徴",
+            "icon": "package",
+            "subCategories": [
+                {
+                    "id": "breast_size",
+                    "name": "胸サイズ・形・谷間"
+                },
+                {
+                    "id": "breast_nipple",
+                    "name": "乳首・乳輪・ニップレス"
+                },
+                {
+                    "id": "sub-1777350006681",
+                    "name": "尻のサイズ・形"
+                },
+                {
+                    "id": "groin_pussy",
+                    "name": "股間の状態・毛・処女"
+                },
+                {
+                    "id": "face_features",
+                    "name": "メイク・顔の特徴・傷"
+                }
+            ]
+        },
+        {
+            "id": "emotions",
             "name": "表情・感情",
-            "icon": "sparkles",
+            "icon": "smile",
             "subCategories": [
                 {
-                    "id": "sub-exp-joy",
-                    "name": "喜"
+                    "id": "face_emotion",
+                    "name": "喜怒哀楽・基本"
                 },
                 {
-                    "id": "sub-exp-anger",
-                    "name": "怒"
-                },
-                {
-                    "id": "sub-exp-sorrow",
-                    "name": "哀"
-                },
-                {
-                    "id": "sub-exp-fun",
-                    "name": "楽"
-                },
-                {
-                    "id": "sub-exp-extasy",
-                    "name": "悦"
-                },
-                {
-                    "id": "sub-exp-others",
-                    "name": "その他"
+                    "id": "face_ecstasy",
+                    "name": "アヘ顔・悦楽・フェチ"
                 }
             ]
         },
         {
-            "id": "others",
-            "name": "描写・その他",
-            "icon": "package",
+            "id": "props_depictions",
+            "name": "アイテム・液体・他",
+            "icon": "activity",
             "subCategories": [
                 {
-                    "id": "fluids",
-                    "name": "精液・愛液"
+                    "id": "others_fluids",
+                    "name": "精液・愛液・放尿"
                 },
                 {
-                    "id": "props",
-                    "name": "道具・小物"
+                    "id": "others_acc",
+                    "name": "アクセサリー・服装など"
                 },
                 {
-                    "id": "sub-1776763551244",
-                    "name": "キス"
-                }
-            ]
-        },
-        {
-            "id": "female-stim",
-            "name": "女性向け刺激",
-            "icon": "flame",
-            "subCategories": [
-                {
-                    "id": "stim-cuni",
-                    "name": "クンニ・手マン"
-                }
-            ]
-        },
-        {
-            "id": "cat-1776749549889",
-            "name": "ポーズ",
-            "icon": "package",
-            "subCategories": [
-                {
-                    "id": "sub-1776749558298",
-                    "name": "脚系"
-                },
-                {
-                    "id": "sub-1776869881951",
-                    "name": "手・腕系"
-                },
-                {
-                    "id": "sub-1777299738809",
-                    "name": "陰部"
+                    "id": "others_toys",
+                    "name": "玩具・道具・拘束"
                 }
             ]
         }

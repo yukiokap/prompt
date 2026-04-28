@@ -231,6 +231,10 @@ window.confirmCrop = () => {
 
 // --- Prompt Management ---
 filterCategory.addEventListener('change', renderPromptList);
+const adminSearchInput = document.getElementById('adminSearchInput');
+if (adminSearchInput) {
+    adminSearchInput.addEventListener('input', renderPromptList);
+}
 categorySelect.addEventListener('change', () => {
     filterCategory.value = categorySelect.value;
     renderPromptList();
@@ -248,7 +252,13 @@ function getCategoryName(id) {
 
 function renderPromptList() {
     const filter = filterCategory.value;
-    const filtered = allPrompts.filter(p => filter === 'all' || p.category === filter);
+    const search = adminSearchInput ? adminSearchInput.value.toLowerCase() : '';
+    
+    const filtered = allPrompts.filter(p => {
+        const matchCat = filter === 'all' || p.category === filter;
+        const matchSearch = p.title.toLowerCase().includes(search) || p.prompt.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+    });
     
     promptList.innerHTML = filtered.map((p, idx) => `
         <div class="prompt-list-item">

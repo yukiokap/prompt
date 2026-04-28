@@ -47,7 +47,7 @@ function renderSidebar() {
     allItem.href = '#';
     allItem.className = 'nav-item active';
     allItem.setAttribute('data-category', 'all');
-    allItem.innerHTML = `<i data-lucide="layout-grid"></i><span>すべて表示</span>`;
+    allItem.innerHTML = `<i data-lucide="layout-grid"></i><span>すべて表示</span><span class="count-badge">${allPrompts.length}</span>`;
     sidebarNav.appendChild(allItem);
 
     // Dynamic Categories
@@ -59,20 +59,24 @@ function renderSidebar() {
         const wrapper = document.createElement('div');
         wrapper.className = 'nav-item-wrapper';
         
+        const subCatIds = cat.subCategories ? cat.subCategories.map(s => s.id) : [];
+        const parentPromptsCount = allPrompts.filter(p => p.category === cat.id || subCatIds.includes(p.category)).length;
+
         const mainItem = document.createElement('div');
         mainItem.className = 'nav-item';
         mainItem.setAttribute('data-category', cat.id);
-        mainItem.innerHTML = `<i data-lucide="${cat.icon || 'package'}"></i><span>${cat.name}</span>`;
+        mainItem.innerHTML = `<i data-lucide="${cat.icon || 'package'}"></i><span>${cat.name}</span><span class="count-badge">${parentPromptsCount}</span>`;
         wrapper.appendChild(mainItem);
         
         if (cat.subCategories && cat.subCategories.length > 0) {
             const subContainer = document.createElement('div');
             subContainer.className = 'nav-sub';
             cat.subCategories.forEach(sub => {
+                const subCount = allPrompts.filter(p => p.category === sub.id).length;
                 const subItem = document.createElement('div');
                 subItem.className = 'nav-sub-item';
                 subItem.setAttribute('data-category', sub.id);
-                subItem.textContent = sub.name;
+                subItem.innerHTML = `<span>${sub.name}</span><span class="count-badge">${subCount}</span>`;
                 subContainer.appendChild(subItem);
             });
             wrapper.appendChild(subContainer);
@@ -185,13 +189,28 @@ function renderPrompts(filter = 'all', searchQuery = '') {
     lucide.createIcons();
 }
 
+function getCategoryName(id) {
+    for (const cat of siteSettings.categories || []) {
+        if (cat.id === id) return cat.name;
+        if (cat.subCategories) {
+            const sub = cat.subCategories.find(s => s.id === id);
+            if (sub) return sub.name;
+        }
+    }
+    return 'その他';
+}
+
 function createPromptCard(p) {
     const card = document.createElement('div');
     card.className = 'prompt-card';
+    const catName = getCategoryName(p.category);
     card.innerHTML = `
         <img src="${p.image}" alt="${p.title}" class="card-image" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
         <div class="card-body">
-            <h3 class="card-title">${p.title}</h3>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                <h3 class="card-title" style="margin-bottom: 0;">${p.title}</h3>
+                <span class="tag" style="background: rgba(99, 102, 241, 0.2); color: var(--accent); white-space: nowrap;">${catName}</span>
+            </div>
             <div class="prompt-text">${p.prompt}</div>
             <div class="card-footer">
                 <button class="copy-btn" onclick="copyPrompt('${p.prompt.replace(/'/g, "\\'")}')">

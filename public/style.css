@@ -107,6 +107,9 @@ body {
 }
 
 .nav-sub-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 0.5rem 1rem 0.5rem 2.5rem;
     font-size: 0.875rem;
     color: var(--text-secondary);
@@ -118,6 +121,22 @@ body {
 .nav-sub-item:hover {
     color: var(--text-primary);
     background: rgba(255, 255, 255, 0.02);
+}
+
+.count-badge {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    padding: 0.1rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.nav-item.active .count-badge,
+.nav-sub-item.active .count-badge {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--accent);
 }
 
 /* Main Content */
