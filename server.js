@@ -25,8 +25,8 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage: storage });
 
-const DATA_FILE = path.join(__dirname, 'data/prompts.json');
-const SETTINGS_FILE = path.join(__dirname, 'data/settings.json');
+const DATA_FILE = path.join(__dirname, 'public/data/prompts.json');
+const SETTINGS_FILE = path.join(__dirname, 'public/data/settings.json');
 
 // API: Get Settings
 app.get('/api/settings', async (req, res) => {

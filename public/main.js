@@ -18,8 +18,8 @@ async function init() {
             allPrompts = window.STATIC_DATA.prompts;
         } else {
             const [settingsRes, promptsRes] = await Promise.all([
-                fetch('/api/settings'),
-                fetch('/api/prompts')
+                fetch('/data/settings.json'),
+                fetch('/data/prompts.json')
             ]);
             
             siteSettings = await settingsRes.json();

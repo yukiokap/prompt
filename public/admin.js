@@ -27,8 +27,8 @@ const submitBtn = promptForm.querySelector('button[type="submit"]');
 async function init() {
     try {
         const [settingsRes, promptsRes] = await Promise.all([
-            fetch('/api/settings'),
-            fetch('/api/prompts')
+            fetch('/data/settings.json'),
+            fetch('/data/prompts.json')
         ]);
         
         siteSettings = await settingsRes.json();
