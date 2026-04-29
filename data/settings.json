@@ -151,6 +151,25 @@
                     "name": "靴下・レッグウェア"
                 }
             ]
+        },
+        {
+            "id": "camera_environment",
+            "name": "構図・背景・演出",
+            "icon": "camera",
+            "subCategories": [
+                {
+                    "id": "camera_angle",
+                    "name": "カメラ位置・距離・アングル"
+                },
+                {
+                    "id": "background_location",
+                    "name": "背景・場所・シチュエーション"
+                },
+                {
+                    "id": "lighting_effects",
+                    "name": "照明・エフェクト・画質"
+                }
+            ]
         }
     ]
 }
